@@ -1,9 +1,36 @@
 <section class="cuenta">
-  <h1>Mi cuenta</h1>
   @if (perfil(); as p) {
-    <p><b>Nombre:</b> {{ p.nombre }}</p>
-    <p><b>Correo:</b> {{ p.correo }}</p>
-    <p><b>Rol:</b> {{ p.rol }}</p>
+    <header class="tarjeta perfil">
+      <div class="avatar">{{ iniciales() }}</div>
+      <div class="datos">
+        <h1>{{ p.nombre }}</h1>
+        <p>{{ p.email }}</p>
+        <p class="meta">
+          <span class="rol">{{ p.rol }}</span>
+        </p>
+      </div>
+      <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+    </header>
+
+    <div class="resumen">
+      <div class="tarjeta"><span>Pedidos</span><b>{{ misPedidos().length }}</b></div>
+      <div class="tarjeta"><span>Total gastado</span><b>{{ gastado() | currency: 'USD' }}</b></div>
+    </div>
+
+    <h2>Mis pedidos</h2>
+    <div class="tarjeta lista">
+      @for (pd of misPedidos(); track pd.id) {
+        <a class="fila" [routerLink]="['/pedido', pd.id]">
+          <span class="num">#{{ pd.id }}</span>
+          <span>{{ pd.fecha | date: 'dd/MM/yyyy' }}</span>
+          <span class="estado {{ pd.estado }}">{{ pd.estado }}</span>
+          <b>{{ pd.total | currency: 'USD' }}</b>
+          <span class="ver">Ver comprobante →</span>
+        </a>
+      } @empty {
+        <p class="vacio">Todavía no tienes pedidos. <a routerLink="/catalogo">Ir al catálogo</a></p>
+      }
+    </div>
   } @else if (error()) {
     <p class="error">{{ error() }}</p>
   } @else {

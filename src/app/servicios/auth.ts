@@ -22,12 +22,10 @@ export class Auth {
   guardar(respuesta: RespuestaLogin) {
     localStorage.setItem('token', respuesta.token);
     localStorage.setItem('nombre', respuesta.cliente.nombre);
-    localStorage.setItem('rol', respuesta.cliente.correo);
     localStorage.setItem('rol', respuesta.cliente.rol);
     this.token.set(respuesta.token);
     this.nombre.set(respuesta.cliente.nombre);
     this.rol.set(respuesta.cliente.rol);
-    this.rol.set(respuesta.cliente.correo);
   }
 
   salir() {

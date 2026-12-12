@@ -1,0 +1,232 @@
+:host {
+  display: block;
+  --ink: #1a1a1a;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-dark: #2563eb;
+  padding: 32px 24px 56px;
+  background: #f9fafb;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.filtros,
+.tabla {
+  width: min(100%, 1320px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filtros button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #4b5563;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+
+.filtros button:hover {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: var(--accent-dark);
+}
+
+.filtros button:focus-visible,
+.tabla select:focus-visible {
+  outline: 3px solid #3b82f640;
+  outline-offset: 2px;
+}
+
+.filtros button.activo {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.filtros button span {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 11px;
+}
+
+.filtros button.activo span {
+  background: #ffffff30;
+  color: #fff;
+}
+
+.tabla {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 35px #152b1b0a;
+  border-spacing: 0;
+  border-collapse: separate;
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabla thead,
+.tabla tbody {
+  display: table;
+  width: 100%;
+  min-width: 700px;
+  table-layout: auto;
+}
+
+.tabla th {
+  padding: 15px 18px;
+  background: #f7f9fc;
+  color: #788294;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabla th:first-child {
+  border-top-left-radius: 15px;
+}
+
+.tabla th:last-child {
+  border-top-right-radius: 15px;
+}
+
+.tabla td {
+  padding: 16px 18px;
+  border-top: 1px solid #edf0f4;
+  color: #56616f;
+  white-space: nowrap;
+}
+
+.tabla tbody tr {
+  transition: background .15s;
+}
+
+.tabla tbody tr:hover {
+  background: #f8fbff;
+}
+
+.tabla td:first-child {
+  color: #9299a5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tabla td:nth-child(2) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tabla td:nth-child(4) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.estado {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.estado.pendiente {
+  background: #fff5e5;
+  color: #a36513;
+}
+
+.estado.pagado {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.estado.enviado {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.estado.entregado {
+  background: #eff9f2;
+  color: #216b43;
+}
+
+.estado.cancelado {
+  background: #fff0ef;
+  color: #b3433a;
+}
+
+.tabla select {
+  min-height: 36px;
+  padding: 0 30px 0 11px;
+  border: 1px solid #dce4de;
+  border-radius: 9px;
+  background: #fff;
+  color: #374151;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabla select:hover {
+  border-color: #93c5fd;
+}
+
+.vacio {
+  height: 100px;
+  color: var(--muted) !important;
+  text-align: center;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 24px 12px 40px;
+  }
+
+  .filtros {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .filtros button {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+}

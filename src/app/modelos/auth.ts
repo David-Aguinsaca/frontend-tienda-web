@@ -7,6 +7,6 @@ export interface RespuestaLogin {
 export interface Perfil{
   id: number;
   nombre: string;
-  correo: string;
+  email: string;
   rol: string;
 }

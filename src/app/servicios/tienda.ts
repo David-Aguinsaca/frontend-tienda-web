@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal, effect } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Producto, ProductoApi } from '../modelos/producto';
 import { APP_URL } from '../config';
@@ -16,7 +16,8 @@ export function aProducto(p: ProductoApi): Producto {
     precio: Number(p.precio),                  // "19.99" -> 19.99
     stock: p.stock,
     categoria: p.categoria,
-    descripcion: `Categoría: ${p.categoria}`  // la API todavía no tiene descripción
+    descripcion: `Categoría: ${p.categoria}`,
+    imagen: p.imagen_url,  // la API todavía no tiene descripción
   };
 }
 
@@ -27,6 +28,15 @@ export function mensajeError(e: HttpErrorResponse): string {
   return `La API respondió con un error (${e.status}).`;
 }
 
+function leerCarrito(): ItemCarrito[] {
+  try {
+    return JSON.parse(localStorage.getItem('carrito') ?? '[]');
+  } catch {
+    return [];
+  }
+}
+
+
 @Injectable({ providedIn: 'root' })
 export class Tienda {
   private http = inject(HttpClient);
@@ -36,7 +46,8 @@ export class Tienda {
   readonly cargando = signal(false);
   readonly error = signal('');
 
-  readonly items = signal<ItemCarrito[]>([]);
+  readonly items = signal<ItemCarrito[]>(leerCarrito());   // ANTES: ([])
+
 
   // computed: se recalcula solo cuando cambia items()
   readonly cantidad = computed(() => this.items().reduce((suma, i) => suma + i.cantidad, 0));
@@ -45,6 +56,7 @@ export class Tienda {
 
   constructor() {
     this.cargarProductos();   // apenas se crea la Tienda, pide los productos
+    effect(() => localStorage.setItem('carrito', JSON.stringify(this.items())));
   }
 
   cargarProductos() {
@@ -77,5 +89,15 @@ export class Tienda {
 
   quitar(id: number) {
     this.items.update(lista => lista.filter(i => i.producto.id !== id));
+  }
+
+  cambiar(id: number, delta: number) {
+    this.items.update(lista => lista
+      .map(i => i.producto.id !== id ? i
+        : { ...i, cantidad: Math.min(i.cantidad + delta, i.producto.stock) })
+      .filter(i => i.cantidad > 0));          // si llega a 0, se quita
+  }
+  vaciar() {
+    this.items.set([]);
   }
 }

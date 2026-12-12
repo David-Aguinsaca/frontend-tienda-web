@@ -1,0 +1,101 @@
+<main class="pagina">
+  <a routerLink="/micuenta" class="volver">← Volver a mis pedidos</a>
+
+  <header class="encabezado">
+    <span class="etiqueta">MIS PEDIDOS</span>
+    <h1>Detalle de tu pedido</h1>
+    <p>Consulta el estado de tu compra y la información para su entrega.</p>
+  </header>
+
+  @if (pedido(); as p) {
+    <div class="contenido">
+      <section class="tarjeta resumen" aria-labelledby="pedido-titulo">
+        <div class="resumen-cabecera">
+          <div>
+            <span class="etiqueta">RESUMEN</span>
+            <h2 id="pedido-titulo">Pedido #{{ p.id }}</h2>
+          </div>
+          <span class="estado" [class]="'estado estado-' + p.estado">{{ p.estado }}</span>
+        </div>
+
+        <dl class="datos">
+          <div>
+            <dt>Fecha</dt>
+            <dd>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd>
+          </div>
+          <div>
+            <dt>Total</dt>
+            <dd class="total">{{ p.total | currency: 'USD' }}</dd>
+          </div>
+        </dl>
+
+        @if (p.detalle; as detalle) {
+          <div class="productos">
+            <h3>Productos</h3>
+            <ul>
+              @for (item of detalle; track item.producto_id) {
+                <li>
+                  <div>
+                    <strong>{{ item.producto }}</strong>
+                    <span>{{ item.cantidad }} × {{ item.precio_unitario | currency: 'USD' }}</span>
+                  </div>
+                  <strong>{{ item.subtotal | currency: 'USD' }}</strong>
+                </li>
+              } @empty {
+                <li>No hay productos para mostrar.</li>
+              }
+            </ul>
+          </div>
+        }
+
+        <a routerLink="/catalogo" class="enlace">Seguir comprando →</a>
+      </section>
+
+      <section class="tarjeta instrucciones" aria-labelledby="instrucciones-titulo">
+        <span class="etiqueta">SIGUIENTE PASO</span>
+        <h2 id="instrucciones-titulo">¿Qué debes hacer?</h2>
+
+        @if (p.estado === 'entregado') {
+          <p>Este pedido ya fue entregado. Puedes consultar su información en esta página.</p>
+        } @else if (p.estado === 'cancelado') {
+          <p>Este pedido está cancelado y no puede retirarse.</p>
+        } @else {
+          <p>Consulta el estado de tu pedido en <a routerLink="/micuenta">Mi cuenta</a>. Cuando vayas a retirarlo, muestra este código al personal de la tienda.</p>
+
+          @if (qr(); as q) {
+            @if (errorQr()) {
+              <div class="aviso error" role="alert">
+                <p>{{ errorQr() }}</p>
+                <button type="button" class="boton-secundario" (click)="cargarQr()">Reintentar QR</button>
+              </div>
+            } @else {
+              <div class="qr">
+                <img [src]="q.qr" alt="Código QR del pedido" width="220" height="220" (error)="imagenQrFallida()" />
+                <p>Presenta este QR para identificar tu pedido.</p>
+              </div>
+            }
+            <details class="codigo">
+              <summary>¿No pueden escanear el código?</summary>
+              <p>El personal también puede usar este enlace para verificar tu pedido:</p>
+              <code>{{ q.contenido }}</code>
+            </details>
+          } @else if (errorQr()) {
+            <div class="aviso error" role="alert">
+              <p>{{ errorQr() }}</p>
+              <button type="button" class="boton-secundario" (click)="cargarQr()">Reintentar QR</button>
+            </div>
+          } @else {
+            <p class="aviso" role="status">Cargando el código QR…</p>
+          }
+        }
+      </section>
+    </div>
+  } @else if (errorPedido()) {
+    <div class="tarjeta aviso error" role="alert">
+      <p>{{ errorPedido() }}</p>
+      <button type="button" class="boton-secundario" (click)="cargarPedido()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="tarjeta aviso" role="status">Cargando los detalles del pedido…</p>
+  }
+</main>

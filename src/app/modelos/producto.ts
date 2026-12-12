@@ -5,6 +5,8 @@ export interface Producto {
     descripcion: string;
     precio: number;
     categoria: string;
+    imagen: string | null;  // viene del JOIN con imagenes
+
 }
 
 
@@ -15,6 +17,7 @@ export interface ProductoApi {
     stock: number;
     categoria_id: number;
     categoria: string;     // viene del JOIN con categorias
+    imagen_url: string | null;  // viene del JOIN con imagenes
 }
 
 export interface Categoria {
@@ -22,9 +25,10 @@ export interface Categoria {
     nombre: string;
 }
 
-export interface ProductoNuevo{
+export interface ProductoNuevo {
     nombre: string;
-    stock:number;
-    precio:number;
-    categoria_id:number;
+    stock: number;
+    precio: number;
+    categoria_id: number;
+    imagen_url?: string | null;
 }

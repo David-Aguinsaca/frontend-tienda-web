@@ -10,5 +10,5 @@ export const authGuard: CanActivateFn = () => {
   if (auth.esAdmin()) {
     return true;
   }
-  return router.createUrlTree([auth.token() ? '/' : '/login']);
+  return auth.esAdmin() ? true : router.createUrlTree(['/login']);
 };

@@ -21,6 +21,8 @@ export class AdminProductos {
   precio: number | null = null;
   stock: number | null = null;
   categoriaId: number | null = null;
+  imagenUrl = '';                          // el campo nuevo
+
 
   readonly categorias = signal<Categoria[]>([]);
   readonly guardando = signal(false);
@@ -45,6 +47,8 @@ export class AdminProductos {
       precio: Number(this.precio),
       stock: Number(this.stock),
       categoria_id: Number(this.categoriaId),
+      imagen_url: this.imagenUrl.trim() || null,
+
     };
     const id = this.editandoId();
     // El mismo formulario: con id → PUT, sin id → POST
@@ -75,6 +79,7 @@ export class AdminProductos {
     // La lista trae el NOMBRE de la categoría; el select necesita su id
     this.categoriaId = this.categorias()
       .find(c => c.nombre === p.categoria)?.id ?? null;
+    this.imagenUrl = p.imagen ?? '';
     this.exito.set('');
     this.error.set('');
   }

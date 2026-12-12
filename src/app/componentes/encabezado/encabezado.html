@@ -1,70 +1,67 @@
 <header class="navbar">
   <div class="navbar-container">
-    <!-- Logo/Marca -->
-    <a routerLink="/" class="navbar-brand">
-      
+    <a routerLink="/" class="navbar-brand" aria-label="Mi Tienda, ir al inicio">
       <span class="brand-text">Mi Tienda</span>
     </a>
 
-    <!-- Navegación Principal -->
-    <nav class="navbar-nav" aria-label="Principal">
-      <a routerLink="/" 
-         routerLinkActive="active" 
-         [routerLinkActiveOptions]="{ exact: true }"
-         class="nav-link">
-        <span>Inicio</span>
+    <nav class="navbar-nav" aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+        Inicio
       </a>
-      <a routerLink="/catalogo" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Catálogo</span>
+      <a routerLink="/catalogo" routerLinkActive="active" class="nav-link">
+        Catálogo
       </a>
-      <a routerLink="/micuenta" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Mi Cuenta</span>
-      </a>
-      @if (auth.token() && auth.esAdmin()) {
-    <a routerLink="/pagos" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Pagos</span>
-      </a>
-  <a routerLink="/adminproductos" 
-         routerLinkActive="active"
-         class="nav-link">
-        <span>Admin Productos</span>
+      <a routerLink="/micuenta" routerLinkActive="active" class="nav-link">
+        Mi cuenta
       </a>
 
-  <span class="saludo" style="margin-right: 10px; color: beige;">Hola, {{ auth.nombre() }} </span>
-  <span class="saludo" style="margin-right: 10px; color: beige;">Rol: {{ auth.rol() }} </span>
-  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
-} @else if (auth.token()) {
-  <span class="saludo" style="margin-right: 10px; color: beige;">Hola, {{ auth.nombre() }} </span>
-  <span class="saludo" style="margin-right: 10px; color: beige;">Rol: {{ auth.rol() }} </span>
-  <button type="button" class="btn-salir" (click)="salir()">Salir</button>
-} @else {
-  <a routerLink="/login" routerLinkActive="active" class="nav-link">
-    <span>Ingresar</span>
-  </a>
-}
-      
+      @if (auth.token() && auth.esAdmin()) {
+        <details class="nav-group" #adminMenu>
+          <summary class="nav-link">Administración</summary>
+          <div class="nav-dropdown">
+            <a routerLink="/adminproductos" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
+              Admin. productos
+            </a>
+            <a routerLink="/adminpedidos" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
+              Admin. pedidos
+            </a>
+            <a routerLink="/entregar" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
+              Entregas
+            </a>
+          </div>
+        </details>
+      }
     </nav>
 
-    <!-- Carrito (derecha) -->
     <div class="navbar-actions">
-      <a routerLink="/carrito" 
-         routerLinkActive="active"
-         class="nav-link cart-link">
-        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <a
+        routerLink="/carrito"
+        routerLinkActive="active"
+        class="nav-link cart-link"
+        [attr.aria-label]="'Carrito, ' + tienda.cantidad() + ' productos'"
+      >
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="9" cy="21" r="1"></circle>
           <circle cx="20" cy="21" r="1"></circle>
           <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
         </svg>
         <span class="cart-text">Carrito</span>
-        <span class="cart-badge" *ngIf="tienda.cantidad() > 0">{{ tienda.cantidad() }}</span>
+        <span class="cart-badge" *ngIf="tienda.cantidad() > 0" aria-hidden="true">{{ tienda.cantidad() }}</span>
       </a>
+
+      @if (auth.token()) {
+        <div class="user-actions">
+          <div class="user-info">
+            <span class="saludo">Hola, <strong>{{ auth.nombre() }}</strong></span>
+            <span class="user-role">{{ auth.rol() }}</span>
+          </div>
+          <button type="button" class="btn-salir" (click)="salir()">Cerrar sesión</button>
+        </div>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="nav-link login-link">
+          Ingresar
+        </a>
+      }
     </div>
   </div>
-  
 </header>

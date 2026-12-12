@@ -1,4 +1,68 @@
-<p>pagos works!</p>
+<main class="pagina">
+  <a routerLink="/carrito" class="volver">← Volver al carrito</a>
 
-<h1>Bienvenido a la página de pagos</h1>
-<p>Hola estudiantes</p>
+  <header class="encabezado">
+    <span class="etiqueta">PAGO SIMULADO</span>
+    <h1>Prueba el proceso de pago</h1>
+    <p>Esta es una demostración: no se realizan cobros ni se confirma ningún pedido.</p>
+  </header>
+
+  @if (tienda.items().length === 0) {
+    <section class="tarjeta vacio">
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega productos para probar la simulación.</p>
+      <a routerLink="/catalogo" class="boton">Explorar catálogo</a>
+    </section>
+  } @else {
+    <div class="contenido">
+      <section class="tarjeta pago" aria-labelledby="pago-titulo">
+        @if (resultado(); as pago) {
+          <div class="resultado" role="status">
+            <span class="resultado-icono" aria-hidden="true">✓</span>
+            <h2 id="pago-titulo">Simulación completada</h2>
+            <p>Simulaste un pago de <strong>{{ pago.total | currency: 'USD' }}</strong> con {{ pago.metodo.toLowerCase() }}.</p>
+            <p><strong>No se realizó ningún cobro ni se creó o pagó un pedido.</strong> Tu carrito sigue intacto.</p>
+          </div>
+          <a routerLink="/carrito" class="boton">Volver al carrito para confirmar el pedido</a>
+        } @else {
+          <h2 id="pago-titulo">Elige un método de pago</h2>
+          <p>Selecciona una opción para ver cómo sería el proceso. No ingreses información bancaria real.</p>
+
+          <fieldset class="metodos">
+            <legend>Método de pago simulado</legend>
+            <label class="metodo">
+              <input type="radio" name="metodo" [checked]="metodo() === 'Tarjeta'" (change)="seleccionarMetodo('Tarjeta')" />
+              <span><strong>Tarjeta</strong><small>Simular un pago con tarjeta</small></span>
+            </label>
+            <label class="metodo">
+              <input type="radio" name="metodo" [checked]="metodo() === 'Transferencia'" (change)="seleccionarMetodo('Transferencia')" />
+              <span><strong>Transferencia</strong><small>Simular una transferencia bancaria</small></span>
+            </label>
+          </fieldset>
+
+          @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+          }
+          <button type="button" class="boton" (click)="simularPago()">Simular pago</button>
+          <p class="nota">Solo es una prueba. Para crear tu pedido, vuelve al carrito y selecciona «Confirmar pedido».</p>
+        }
+      </section>
+
+      <aside class="tarjeta resumen" aria-labelledby="resumen-titulo">
+        <h2 id="resumen-titulo">Resumen del carrito</h2>
+        <ul>
+          @for (i of tienda.items(); track i.producto.id) {
+            <li>
+              <span>{{ i.producto.nombre }} <small>× {{ i.cantidad }}</small></span>
+              <strong>{{ i.cantidad * i.producto.precio | currency: 'USD' }}</strong>
+            </li>
+          }
+        </ul>
+        <div class="total">
+          <span>Total simulado</span>
+          <strong>{{ tienda.total() | currency: 'USD' }}</strong>
+        </div>
+      </aside>
+    </div>
+  }
+</main>

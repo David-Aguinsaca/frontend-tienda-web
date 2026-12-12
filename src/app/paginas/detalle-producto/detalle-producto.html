@@ -2,22 +2,26 @@
   <a routerLink="/catalogo">Volver al catálogo</a>
 
   @if (producto(); as p) {
-    <div class="detalle">
-      <div>
-        <h1>{{ p.nombre }}</h1>
-        <p class="precio">{{ p.precio | currency: 'USD' }}</p>
-        <p>{{ p.descripcion }}</p>
-        <p>Disponibles: {{ p.stock }}</p>
-        <button type="button" [disabled]="p.stock === 0" (click)="tienda.agregar(p)">
-          Agregar al carrito
-        </button>
-      </div>
+  <div class="detalle">
+    <div>
+      @if (p.imagen) {
+      <img class="foto" [src]="p.imagen" [alt]="p.nombre" />
+      }
+
+      <h1>{{ p.nombre }}</h1>
+      <p class="precio">{{ p.precio | currency: 'USD' }}</p>
+      <p>{{ p.descripcion }}</p>
+      <p>Disponibles: {{ p.stock }}</p>
+      <button type="button" [disabled]="p.stock === 0" (click)="tienda.agregar(p)">
+        Agregar al carrito
+      </button>
     </div>
+  </div>
   } @else if (tienda.cargando()) {
-    <p>Cargando producto...</p>
+  <p>Cargando producto...</p>
   } @else if (tienda.error()) {
-    <p class="error">{{ tienda.error() }}</p>
+  <p class="error">{{ tienda.error() }}</p>
   } @else {
-    <h1>Producto no encontrado</h1>
+  <h1>Producto no encontrado</h1>
   }
 </section>
