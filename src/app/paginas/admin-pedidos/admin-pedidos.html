@@ -1,37 +1,91 @@
-<!-- Filtro por estado: cambia la signal filtro() y visibles() se recalcula -->
-<nav class="filtros">
-  <button type="button" [class.activo]="filtro() === 'todos'" (click)="filtro.set('todos')">
-    Todos <span>{{ pedidos().length }}</span>
-  </button>
-  @for (e of estados; track e) {
-    <button type="button" [class.activo]="filtro() === e" (click)="filtro.set(e)">
-      {{ e }} <span>{{ conteo()[e] }}</span>
-    </button>
-  }
-</nav>
+<div class="erp-shell">
+  <app-erp-sidenav />
 
-<table class="tabla">
-  <thead>
-    <tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Cambiar a</th></tr>
-  </thead>
-  <tbody>
-    @for (p of visibles(); track p.id) {
-      <tr>
-        <td>{{ p.id }}</td>
-        <td>{{ p.cliente }}</td>
-        <td>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
-        <td>{{ p.total | currency: 'USD' }}</td>
-        <td><span class="estado {{ p.estado }}">{{ p.estado }}</span></td>
-        <td>
-          <select #sel (change)="cambiar(p, sel.value)">
-            @for (e of estados; track e) {
-              <option [value]="e" [selected]="e === p.estado">{{ e }}</option>
-            }
-          </select>
-        </td>
-      </tr>
-    } @empty {
-      <tr><td colspan="6" class="vacio">No hay pedidos en este estado.</td></tr>
-    }
-  </tbody>
-</table>
+  <div class="erp-main">
+    <header class="erp-header">
+      <div>
+        <span class="erp-eyebrow">ERP · GESTIÓN COMERCIAL</span>
+        <h1>Gestión de Pedidos</h1>
+      </div>
+    </header>
+
+  <section class="kpi-grid" aria-label="Indicadores de pedidos">
+    <article class="kpi-card">
+      <span class="kpi-label">Total pedidos</span>
+      <strong class="kpi-value tabular-nums">{{ pedidos().length }}</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">Ingresos activos</span>
+      <strong class="kpi-value tabular-nums">{{ vendido() | currency: 'USD' }}</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">Pendientes</span>
+      <strong class="kpi-value tabular-nums">{{ conteo()['pendiente'] || 0 }}</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-label">Entregados</span>
+      <strong class="kpi-value tabular-nums">{{ conteo()['entregado'] || 0 }}</strong>
+    </article>
+  </section>
+
+  @if (exito()) {
+    <p class="notice success" role="status">{{ exito() }}</p>
+  }
+  @if (error()) {
+    <p class="notice failure" role="alert">{{ error() }}</p>
+  }
+
+  <section class="erp-panel">
+    <div class="erp-toolbar">
+      <nav class="filtros" aria-label="Filtrar por estado">
+        <button type="button" [class.activo]="filtro() === 'todos'" (click)="filtro.set('todos')">
+          Todos <span class="tabular-nums">{{ pedidos().length }}</span>
+        </button>
+        @for (e of estados; track e) {
+          <button type="button" [class.activo]="filtro() === e" (click)="filtro.set(e)">
+            {{ e }} <span class="tabular-nums">{{ conteo()[e] }}</span>
+          </button>
+        }
+      </nav>
+      <button type="button" class="btn-secondary" (click)="cargar()">Actualizar</button>
+    </div>
+
+    <div class="table-scroll">
+      <table class="erp-table">
+        <thead>
+          <tr>
+            <th>Pedido</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th class="num-col">Total</th>
+            <th>Estado</th>
+            <th class="actions-col">Cambiar estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of visibles(); track p.id) {
+            <tr>
+              <td class="id-col tabular-nums">#{{ p.id }}</td>
+              <td class="client-cell">{{ p.cliente }}</td>
+              <td class="tabular-nums">{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td class="num-col total-cell tabular-nums">{{ p.total | currency: 'USD' }}</td>
+              <td><span class="estado {{ p.estado }}">{{ p.estado }}</span></td>
+              <td class="actions-col">
+                <select #sel (change)="cambiar(p, sel.value)" aria-label="Estado del pedido {{ p.id }}">
+                  @for (e of estados; track e) {
+                    <option [value]="e" [selected]="e === p.estado">{{ e }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="vacio">No hay pedidos en este estado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+</div>

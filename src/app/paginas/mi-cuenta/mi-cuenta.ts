@@ -6,9 +6,10 @@ import { Pedidos } from '../../servicios/pedidos';
 import { Router } from '@angular/router';
 import { PedidoApi } from '../../modelos/pedido';
 import { RouterLink } from '@angular/router';
-import { CurrencyPipe,DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
+import { ErpSidenav } from '../../componentes/erp-sidenav/erp-sidenav';
 @Component({
-  imports: [RouterLink,CurrencyPipe,DatePipe],
+  imports: [RouterLink, CurrencyPipe, DatePipe, ErpSidenav],
   selector: 'app-mi-cuenta',
   styleUrl: './mi-cuenta.css',
   templateUrl: './mi-cuenta.html',

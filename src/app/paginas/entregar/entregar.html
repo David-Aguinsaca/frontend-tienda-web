@@ -1,11 +1,15 @@
-<main class="entregar-page">
-  <header class="entregar-header">
-    <span class="eyebrow">GESTIÓN DE PEDIDOS</span>
-    <h1>Entregar pedido</h1>
-    <p>Escanea el código QR o pega aquí su código para consultar el pedido.</p>
-  </header>
+<div class="erp-shell">
+  <app-erp-sidenav />
 
-  <section class="buscar-card" aria-labelledby="buscar-title">
+  <div class="erp-main">
+    <header class="erp-header">
+      <div>
+        <span class="erp-eyebrow">ERP · GESTIÓN COMERCIAL</span>
+        <h1>Entregas QR</h1>
+      </div>
+    </header>
+
+  <section class="erp-panel buscar-card" aria-labelledby="buscar-title">
     <h2 id="buscar-title">Verificar pedido</h2>
     <form class="buscar-form" (ngSubmit)="buscar()">
       <label for="codigo-pedido">Código o enlace del QR</label>
@@ -19,28 +23,28 @@
           autocomplete="off"
           required
         />
-        <button type="submit">Buscar pedido</button>
+        <button type="submit" class="btn-primary">Buscar pedido</button>
       </div>
-      <small>El código se encuentra en el QR que presenta el cliente.</small>
+      <small>Escanea o pega la URL del QR que presenta el cliente.</small>
     </form>
   </section>
 
   @if (error()) {
-    <p class="notice notice-error" role="alert">{{ error() }}</p>
+    <p class="notice failure" role="alert">{{ error() }}</p>
   }
 
   @if (exito()) {
-    <p class="notice notice-success" role="status">{{ exito() }}</p>
+    <p class="notice success" role="status">{{ exito() }}</p>
   }
 
   @if (pedido(); as p) {
-    <section class="pedido-card" aria-labelledby="pedido-title">
+    <section class="erp-panel pedido-card" aria-labelledby="pedido-title">
       <div class="pedido-heading">
         <div>
-          <span class="eyebrow">PEDIDO VERIFICADO</span>
+          <span class="erp-eyebrow">PEDIDO VERIFICADO</span>
           <h2 id="pedido-title">Pedido #{{ p.id }}</h2>
         </div>
-        <span class="estado" [class]="'estado estado-' + p.estado">{{ p.estado }}</span>
+        <span class="estado {{ p.estado }}">{{ p.estado }}</span>
       </div>
 
       <dl class="pedido-resumen">
@@ -49,43 +53,43 @@
           <dd>{{ p.cliente }}</dd>
         </div>
         <div>
-          <dt>Fecha del pedido</dt>
-          <dd>{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd>
+          <dt>Fecha</dt>
+          <dd class="tabular-nums">{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</dd>
         </div>
         <div>
           <dt>Total</dt>
-          <dd>{{ p.total | currency: 'USD' }}</dd>
+          <dd class="tabular-nums">{{ p.total | currency: 'USD' }}</dd>
         </div>
         @if (p.entregado_en) {
           <div>
-            <dt>Fecha de entrega</dt>
-            <dd>{{ p.entregado_en | date: 'dd/MM/yyyy HH:mm' }}</dd>
+            <dt>Entregado en</dt>
+            <dd class="tabular-nums">{{ p.entregado_en | date: 'dd/MM/yyyy HH:mm' }}</dd>
           </div>
         }
       </dl>
 
       <h3>Productos del pedido</h3>
-      <div class="detalle-scroll">
-        <table class="detalle-tabla">
+      <div class="table-scroll">
+        <table class="erp-table">
           <thead>
             <tr>
               <th>Producto</th>
-              <th>Cantidad</th>
-              <th>Precio unitario</th>
-              <th>Subtotal</th>
+              <th class="num-col">Cantidad</th>
+              <th class="num-col">Precio unitario</th>
+              <th class="num-col">Subtotal</th>
             </tr>
           </thead>
           <tbody>
             @for (item of p.detalle; track item.producto_id) {
               <tr>
-                <td>{{ item.producto }}</td>
-                <td>{{ item.cantidad }}</td>
-                <td>{{ item.precio_unitario | currency: 'USD' }}</td>
-                <td>{{ item.subtotal | currency: 'USD' }}</td>
+                <td class="product-name">{{ item.producto }}</td>
+                <td class="num-col tabular-nums">{{ item.cantidad }}</td>
+                <td class="num-col tabular-nums">{{ item.precio_unitario | currency: 'USD' }}</td>
+                <td class="num-col tabular-nums">{{ item.subtotal | currency: 'USD' }}</td>
               </tr>
             } @empty {
               <tr>
-                <td colspan="4" class="detalle-vacio">No hay productos para mostrar.</td>
+                <td colspan="4" class="vacio">No hay productos para mostrar.</td>
               </tr>
             }
           </tbody>
@@ -108,4 +112,5 @@
       }
     </section>
   }
-</main>
+  </div>
+</div>

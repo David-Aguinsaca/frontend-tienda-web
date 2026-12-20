@@ -4,10 +4,11 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Admin } from '../../servicios/admin';
 import { PedidoVerificado } from '../../modelos/pedido';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ErpSidenav } from '../../componentes/erp-sidenav/erp-sidenav';
 const ENTREGABLES = ['pendiente', 'pagado', 'enviado'];
 
 @Component({
-  imports: [FormsModule, CurrencyPipe, DatePipe],
+  imports: [FormsModule, CurrencyPipe, DatePipe, ErpSidenav],
   selector: 'app-entregar',
   styleUrl: './entregar.css',
   templateUrl: './entregar.html',

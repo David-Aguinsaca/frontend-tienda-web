@@ -1,101 +1,230 @@
-<main class="admin-page">
-  <header class="admin-heading">
-    <div>
-      <span class="eyebrow">PANEL DE CONTROL</span>
-      <h1>Administrar productos</h1>
-      <p>Organiza el inventario de tu tienda en un solo lugar.</p>
-    </div>
-    <div class="inventory-count"><strong>{{ tienda.productos().length }}</strong><span>productos activos</span></div>
-  </header>
+<div class="erp-shell">
+  <app-erp-sidenav />
 
-  @if (exito()) { <p class="notice success" role="status">{{ exito() }}</p> }
-  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
-
-  <div class="admin-workspace">
-    <section class="editor-card" aria-labelledby="editor-title">
-      <div class="section-heading">
-        <div class="section-icon">{{ editandoId() ? '✎' : '+' }}</div>
-        <div>
-          <h2 id="editor-title">{{ editandoId() ? 'Editar producto' : 'Añadir un producto' }}</h2>
-          <p>{{ editandoId() ? 'Actualiza la información del producto.' : 'Completa los datos para incorporarlo al
-            catálogo.' }}</p>
-        </div>
+  <div class="erp-main">
+    <header class="erp-header">
+      <div>
+        <span class="erp-eyebrow">ERP · GESTIÓN COMERCIAL</span>
+        <h1>Inventario y Productos</h1>
       </div>
 
-      <form #f="ngForm" (ngSubmit)="guardar(f)" class="form-admin">
-        <label>Nombre del producto
-          <input name="nombre" [(ngModel)]="nombre" required minlength="3" placeholder="Ej. Audífonos inalámbricos" />
-        </label>
-        <label>Precio <span class="field-hint">(USD)</span>
-          <input name="precio" type="number" [(ngModel)]="precio" required min="0.01" step="0.01" placeholder="0.00" />
-        </label>
-        <label>Unidades disponibles
-          <input name="stock" type="number" [(ngModel)]="stock" required min="0" step="1" placeholder="0" />
-        </label>
-        <label>Categoría
-          <select name="categoria" [(ngModel)]="categoriaId" required>
-            <option [ngValue]="null" disabled>Selecciona una categoría</option>
-            @for (c of categorias(); track c.id) { <option [ngValue]="c.id">{{ c.nombre }}</option> }
-          </select>
-        </label>
-        <label>Imagen <span class="field-hint">(URL, opcional)</span>
-          <input name="imagenUrl" type="url" [(ngModel)]="imagenUrl" pattern="https?://.+" placeholder="https://..." />
-        </label>
-        @if (imagenUrl.trim()) {
-        <img class="preview" [src]="imagenUrl" alt="Vista previa de la imagen" />
-        }
-        <div class="form-actions">
-          <button class="primary-button" type="submit" [disabled]="f.invalid || guardando()">
-            {{ guardando() ? 'Guardando…' : (editandoId() ? 'Guardar cambios' : 'Añadir producto') }}
-          </button>
-          @if (editandoId()) { <button class="secondary-button" type="button" (click)="cancelar(f)">Cancelar</button> }
-        </div>
-      </form>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" (click)="tienda.cargarProductos()">
+          Actualizar
+        </button>
+        <button type="button" class="btn-primary" (click)="abrirNuevo(f)">
+          + Nuevo producto
+        </button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Indicadores de inventario">
+      <article class="kpi-card">
+        <span class="kpi-label">Productos activos</span>
+        <strong class="kpi-value tabular-nums">{{ tienda.productos().length }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Valor de inventario</span>
+        <strong class="kpi-value tabular-nums">{{ valorInventario() | currency: 'USD' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Stock bajo (&lt; 5)</span>
+        <strong class="kpi-value tabular-nums" [class.kpi-warn]="stockBajo() > 0">{{ stockBajo() }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Categorías</span>
+        <strong class="kpi-value tabular-nums">{{ categorias().length }}</strong>
+      </article>
     </section>
 
-    <section class="products-section" aria-labelledby="products-title">
-      <div class="section-heading list-heading">
-        <div><span class="eyebrow">INVENTARIO</span>
-          <h2 id="products-title">Productos de la tienda</h2>
-        </div>
-        <button class="refresh-button" type="button" (click)="tienda.cargarProductos()">Actualizar lista</button>
-      </div>
-      @if (tienda.cargando()) {
-      <div class="empty-state">Cargando productos…</div>
-      } @else if (tienda.productos().length === 0) {
-      <div class="empty-state"><strong>Aún no hay productos</strong><span>Cuando añadas uno, aparecerá aquí.</span>
-      </div>
-      } @else {
-      <div class="table-scroll">
-        <table class="tabla-admin">
-          <thead>
-            <tr>
-              <th>Producto</th>
-              <th>Precio</th>
-              <th>Stock</th>
-              <th>Categoría</th>
-              <th>Imagen</th>
-              <th class="actions-column">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (p of tienda.productos(); track p.id) {
-            <tr [class.editando]="p.id === editandoId()">
-              <td><span class="product-name">{{ p.nombre }}</span><span class="product-id">ID #{{ p.id }}</span></td>
-              <td class="price-cell">{{ p.precio | currency:'USD' }}</td>
-              <td><span class="stock-pill" [class.low-stock]="p.stock < 5">{{ p.stock }} unidades</span></td>
-              <td>{{ p.categoria }}</td>
-              <td>{{ p.imagen }}</td>
-              <td class="row-actions">
-                <button class="edit-button" type="button" (click)="editar(p)">Editar</button>
-                <button class="delete-button" type="button" (click)="desactivar(p)">Desactivar</button>
-              </td>
-            </tr>
+    @if (exito()) {
+      <p class="notice success" role="status">{{ exito() }}</p>
+    }
+    @if (error()) {
+      <p class="notice failure" role="alert">{{ error() }}</p>
+    }
+
+    <section class="erp-panel" aria-labelledby="products-title">
+      <div class="erp-toolbar">
+        <div class="toolbar-left">
+          <h2 id="products-title" class="sr-only">Tabla de productos</h2>
+          <input
+            type="search"
+            class="erp-input"
+            [ngModel]="busqueda()"
+            (ngModelChange)="busqueda.set($event)"
+            placeholder="Buscar por nombre o ID…"
+            aria-label="Buscar producto"
+          />
+          <select
+            class="erp-select"
+            [ngModel]="filtroCategoria()"
+            (ngModelChange)="filtroCategoria.set($event)"
+            aria-label="Filtrar por categoría"
+          >
+            <option value="todas">Todas las categorías</option>
+            @for (c of categorias(); track c.id) {
+              <option [value]="c.nombre">{{ c.nombre }}</option>
             }
-          </tbody>
-        </table>
+          </select>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="result-count tabular-nums">
+            {{ productosFiltrados().length }}
+            {{ productosFiltrados().length === 1 ? 'resultado' : 'resultados' }}
+          </span>
+        </div>
       </div>
+
+      @if (tienda.cargando()) {
+        <div class="empty-state" role="status">Cargando inventario…</div>
+      } @else if (productosFiltrados().length === 0) {
+        <div class="empty-state">
+          <strong>Sin resultados</strong>
+          <span>No hay productos que coincidan con el filtro actual.</span>
+        </div>
+      } @else {
+        <div class="table-scroll">
+          <table class="erp-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th class="num-col">Precio</th>
+                <th>Stock</th>
+                <th class="actions-col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of productosFiltrados(); track p.id) {
+                <tr [class.row-active]="p.id === editandoId()">
+                  <td class="id-col tabular-nums">#{{ p.id }}</td>
+                  <td>
+                    <div class="product-cell">
+                      @if (p.imagen) {
+                        <img class="thumb" [src]="p.imagen" [alt]="p.nombre" loading="lazy" />
+                      } @else {
+                        <div class="thumb thumb-empty" aria-hidden="true">—</div>
+                      }
+                      <span class="product-name">{{ p.nombre }}</span>
+                    </div>
+                  </td>
+                  <td><span class="cat-badge">{{ p.categoria }}</span></td>
+                  <td class="num-col price-cell tabular-nums">{{ p.precio | currency: 'USD' }}</td>
+                  <td>
+                    <span
+                      class="stock-pill tabular-nums"
+                      [class.stock-out]="p.stock === 0"
+                      [class.stock-low]="p.stock > 0 && p.stock < 5"
+                    >
+                      {{ p.stock }} u.
+                    </span>
+                  </td>
+                  <td class="actions-col">
+                    <div class="row-actions">
+                      <button type="button" class="btn-table" (click)="editar(p)">Editar</button>
+                      <button type="button" class="btn-table btn-danger" (click)="desactivar(p)">Desactivar</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
     </section>
+
+    <!-- Native modal dialog for Create / Edit -->
+    <dialog #productoDialog class="erp-dialog" aria-labelledby="dialog-title" (cancel)="onDialogCancel()">
+      <div class="dialog-header">
+        <div>
+          <span class="erp-eyebrow">{{ editandoId() ? 'EDICIÓN DE REGISTRO' : 'ALTA DE REGISTRO' }}</span>
+          <h2 id="dialog-title">{{ editandoId() ? 'Editar producto #' + editandoId() : 'Nuevo producto' }}</h2>
+        </div>
+        <button type="button" class="btn-close" aria-label="Cerrar formulario" (click)="cerrarModal(f)">✕</button>
+      </div>
+
+      @if (errorModal()) {
+        <p class="notice failure" role="alert">{{ errorModal() }}</p>
+      }
+
+      <form #f="ngForm" (ngSubmit)="guardar(f)" class="erp-form">
+        <div class="form-grid">
+          <label class="span-2">
+            Nombre del producto
+            <input
+              name="nombre"
+              [(ngModel)]="nombre"
+              required
+              minlength="3"
+              placeholder="Ej. Casco integral ECE"
+              autofocus
+            />
+          </label>
+
+          <label>
+            Precio (USD)
+            <input
+              name="precio"
+              type="number"
+              [(ngModel)]="precio"
+              required
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+            />
+          </label>
+
+          <label>
+            Stock disponible
+            <input
+              name="stock"
+              type="number"
+              [(ngModel)]="stock"
+              required
+              min="0"
+              step="1"
+              placeholder="0"
+            />
+          </label>
+
+          <label class="span-2">
+            Categoría
+            <select name="categoria" [(ngModel)]="categoriaId" required>
+              <option [ngValue]="null" disabled>Selecciona una categoría</option>
+              @for (c of categorias(); track c.id) {
+                <option [ngValue]="c.id">{{ c.nombre }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="span-2">
+            URL de imagen <span class="hint">(opcional)</span>
+            <input
+              name="imagenUrl"
+              type="url"
+              [(ngModel)]="imagenUrl"
+              pattern="https?://.+"
+              placeholder="https://ejemplo.com/imagen.jpg"
+            />
+          </label>
+        </div>
+
+        @if (imagenUrl.trim()) {
+          <div class="preview-box">
+            <img class="preview-img" [src]="imagenUrl" alt="Vista previa" />
+          </div>
+        }
+
+        <div class="dialog-footer">
+          <button type="button" class="btn-secondary" (click)="cerrarModal(f)">Cancelar</button>
+          <button type="submit" class="btn-primary" [disabled]="f.invalid || guardando()">
+            {{ guardando() ? 'Guardando…' : (editandoId() ? 'Guardar cambios' : 'Crear producto') }}
+          </button>
+        </div>
+      </form>
+    </dialog>
   </div>
-</main>
+</div>

@@ -1,20 +1,67 @@
-<section class="pagina">
-  <h1>Catálogo de productos</h1>
+<main class="catalog-page">
+  <header class="catalog-header">
+    <div>
+      <span class="eyebrow">TIENDA</span>
+      <h1>Catálogo de productos</h1>
+      <p class="subtitle">
+        <span class="tabular-nums">{{ filtrados().length }}</span>
+        {{ filtrados().length === 1 ? 'producto disponible' : 'productos disponibles' }}
+      </p>
+    </div>
 
-  @if (tienda.cargando()) {
-    <p>Cargando productos...</p>
-  } @else if (tienda.error()) {
-    <p class="error">{{ tienda.error() }}</p>
-    <button type="button" (click)="tienda.cargarProductos()">Reintentar</button>
-  } @else {
-    <div class="grilla">
-      @for (p of tienda.productos(); track p.id) {
-        <app-tarjeta-product [producto]="p" (agregar)="tienda.agregar($event)" />
-      } @empty {
-        <p>Todavía no hay productos. Créalos en la API con POST /productos.</p>
+    <div class="catalog-controls">
+      <input
+        type="search"
+        class="search-input"
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        placeholder="Buscar por nombre o categoría…"
+        aria-label="Buscar productos"
+      />
+      <a routerLink="/" class="back-link">← Volver al inicio</a>
+    </div>
+  </header>
+
+  @if (categorias().length > 1) {
+    <div class="category-pills" role="tablist" aria-label="Filtrar por categoría">
+      @for (cat of categorias(); track cat) {
+        <button
+          type="button"
+          class="pill"
+          [class.active]="categoriaActiva() === cat"
+          (click)="categoriaActiva.set(cat)"
+        >
+          {{ cat }}
+        </button>
       }
     </div>
   }
-</section>
 
-<button routerLink="/">Ir al inicio</button>
+  @if (tienda.cargando()) {
+    <div class="state-box" role="status">Cargando productos…</div>
+  } @else if (tienda.error()) {
+    <div class="state-box state-error" role="alert">
+      <p>{{ tienda.error() }}</p>
+      <button type="button" class="retry-btn" (click)="tienda.cargarProductos()">Reintentar</button>
+    </div>
+  } @else {
+    <div class="grilla">
+      @for (p of filtrados(); track p.id) {
+        <app-tarjeta-product [producto]="p" (agregar)="tienda.agregar($event)" />
+      } @empty {
+        <div class="state-box empty-full">
+          <p>No se encontraron productos con los filtros actuales.</p>
+          @if (busqueda() || categoriaActiva() !== 'Todas') {
+            <button
+              type="button"
+              class="retry-btn"
+              (click)="busqueda.set(''); categoriaActiva.set('Todas')"
+            >
+              Limpiar filtros
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</main>

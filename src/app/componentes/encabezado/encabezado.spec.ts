@@ -32,9 +32,10 @@ describe('Encabezado', () => {
     expect(component).toBeTruthy();
   });
 
-  it('muestra el menú de administración inmediatamente al iniciar sesión como admin sin recargar', () => {
+  it('muestra el enlace Panel de control inmediatamente al iniciar sesión como admin sin recargar', () => {
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('details.nav-group')).toBeNull();
+    expect(el.querySelector('a[href="/adminproductos"]')).toBeNull();
+    expect(el.querySelector('a[href="/micuenta"]')).toBeNull();
 
     auth.guardar({
       token: 'jwt-admin-token',
@@ -47,11 +48,8 @@ describe('Encabezado', () => {
     });
     fixture.detectChanges();
 
-    const adminGroup = el.querySelector('details.nav-group');
-    expect(adminGroup).not.toBeNull();
-    expect(adminGroup?.textContent).toContain('Administración');
-    expect(el.querySelector('a[href="/adminproductos"]')).not.toBeNull();
-    expect(el.querySelector('a[href="/adminpedidos"]')).not.toBeNull();
-    expect(el.querySelector('a[href="/entregar"]')).not.toBeNull();
+    const adminLink = el.querySelector('a[href="/adminproductos"]');
+    expect(adminLink).not.toBeNull();
+    expect(adminLink?.textContent).toContain('Panel de control');
   });
 });

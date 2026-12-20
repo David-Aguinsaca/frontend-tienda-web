@@ -15,8 +15,8 @@ import { Entregar } from './paginas/entregar/entregar';
 import { SessionGuard } from './guards/session-guard';
 
 export const routes: Routes = [
-{ path: '', component: Inicio, title: 'Mi tienda' },
-  { path: 'catalogo', component: Catalogo, title: 'Catálogo · Mi tienda' },
+  { path: '', component: Inicio, title: 'Moto Essentials · Equipamiento de Moto' },
+  { path: 'catalogo', component: Catalogo, title: 'Catálogo · Moto Essentials' },
   { path: 'producto/:id', component: DetalleProducto, title: 'Producto · Mi tienda' },
   { path: 'carrito', component: Carrito, title: 'Carrito · Mi tienda' },
   { path: 'login', component: Login, title: 'Login · Mi tienda', data: { encabezado: false, piePagina: false } },

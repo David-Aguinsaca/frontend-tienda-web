@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
 import { AdminPedidos } from './admin-pedidos';
 
 describe('AdminPedidos', () => {
@@ -8,6 +10,7 @@ describe('AdminPedidos', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminPedidos],
+      providers: [provideRouter([]), provideHttpClient()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminPedidos);

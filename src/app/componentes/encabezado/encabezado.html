@@ -1,7 +1,8 @@
 <header class="navbar">
   <div class="navbar-container">
-    <a routerLink="/" class="navbar-brand" aria-label="Mi Tienda, ir al inicio">
-      <span class="brand-text">Mi Tienda</span>
+    <a routerLink="/" class="navbar-brand" aria-label="Moto Essentials, ir al inicio">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">Moto Essentials</span>
     </a>
 
     <nav class="navbar-nav" aria-label="Navegación principal">
@@ -11,25 +12,12 @@
       <a routerLink="/catalogo" routerLinkActive="active" class="nav-link">
         Catálogo
       </a>
-      <a routerLink="/micuenta" routerLinkActive="active" class="nav-link">
-        Mi cuenta
-      </a>
 
       @if (auth.token() && auth.esAdmin()) {
-        <details class="nav-group" #adminMenu>
-          <summary class="nav-link">Administración</summary>
-          <div class="nav-dropdown">
-            <a routerLink="/adminproductos" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
-              Admin. productos
-            </a>
-            <a routerLink="/adminpedidos" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
-              Admin. pedidos
-            </a>
-            <a routerLink="/entregar" routerLinkActive="active" class="nav-link" (click)="adminMenu.open = false">
-              Entregas
-            </a>
-          </div>
-        </details>
+        <a routerLink="/adminproductos" routerLinkActive="active" class="nav-link nav-admin-link">
+          <span class="admin-dot" aria-hidden="true"></span>
+          Panel de control
+        </a>
       }
     </nav>
 
@@ -46,19 +34,21 @@
           <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
         </svg>
         <span class="cart-text">Carrito</span>
-        <span class="cart-badge" *ngIf="tienda.cantidad() > 0" aria-hidden="true">{{ tienda.cantidad() }}</span>
+        @if (tienda.cantidad() > 0) {
+          <span class="cart-badge tabular-nums" aria-hidden="true">{{ tienda.cantidad() }}</span>
+        }
       </a>
 
       @if (auth.token()) {
         <div class="user-actions">
           <div class="user-info">
-            <span class="saludo">Hola, <strong>{{ auth.nombre() }}</strong></span>
+            <span class="saludo">{{ auth.nombre() }}</span>
             <span class="user-role">{{ auth.rol() }}</span>
           </div>
-          <button type="button" class="btn-salir" (click)="salir()">Cerrar sesión</button>
+          <button type="button" class="btn-salir" (click)="salir()">Salir</button>
         </div>
       } @else {
-        <a routerLink="/login" routerLinkActive="active" class="nav-link login-link">
+        <a routerLink="/login" routerLinkActive="active" class="login-link">
           Ingresar
         </a>
       }

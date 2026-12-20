@@ -1,4 +1,8 @@
-<section class="cuenta">
+<div class="erp-shell">
+  <app-erp-sidenav />
+
+  <div class="erp-main">
+    <section class="cuenta">
   @if (perfil(); as p) {
     <header class="tarjeta perfil">
       <div class="avatar">{{ iniciales() }}</div>
@@ -36,4 +40,6 @@
   } @else {
     <p>Cargando...</p>
   }
-</section>
+    </section>
+  </div>
+</div>

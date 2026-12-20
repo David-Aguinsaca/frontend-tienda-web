@@ -2,11 +2,10 @@ import { Component,inject,signal,computed } from '@angular/core';
 import { Admin } from '../../servicios/admin';
 import { ESTADOS, PedidoAdmin } from '../../modelos/pedido';
 import { HttpErrorResponse } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { CurrencyPipe } from '@angular/common';
+import { DatePipe, CurrencyPipe } from '@angular/common';
+import { ErpSidenav } from '../../componentes/erp-sidenav/erp-sidenav';
 @Component({
-  imports: [DatePipe , RouterLink, RouterLinkActive,CurrencyPipe],
+  imports: [DatePipe, CurrencyPipe, ErpSidenav],
   selector: 'app-admin-pedidos',
   styleUrl: './admin-pedidos.css',
   templateUrl: './admin-pedidos.html',

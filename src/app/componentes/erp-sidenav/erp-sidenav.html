@@ -1,0 +1,64 @@
+<aside class="erp-sidenav" aria-label="Navegación lateral">
+  <div class="sidenav-brand">
+    <span class="erp-eyebrow">{{ auth.esAdmin() ? 'ERP ADMIN' : 'MI CUENTA' }}</span>
+    <strong>Moto Essentials</strong>
+  </div>
+
+  @if (auth.esAdmin()) {
+    <nav class="sidenav-nav" aria-label="Módulos de administración">
+      <span class="sidenav-section">Módulos</span>
+      <a routerLink="/adminproductos" routerLinkActive="active" class="sidenav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Inventario y productos</span>
+      </a>
+      <a routerLink="/adminpedidos" routerLinkActive="active" class="sidenav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Gestión de pedidos</span>
+      </a>
+      <a routerLink="/entregar" routerLinkActive="active" class="sidenav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <path d="M3 14h7v7H3z"></path>
+        </svg>
+        <span>Entregas QR</span>
+      </a>
+    </nav>
+  }
+
+  <div class="sidenav-footer" [class.sidenav-footer-plain]="!auth.esAdmin()">
+    <span class="sidenav-section">Cuenta y tienda</span>
+    <a routerLink="/micuenta" routerLinkActive="active" class="sidenav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Mi cuenta</span>
+    </a>
+    <a routerLink="/catalogo" class="sidenav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>Ver catálogo</span>
+    </a>
+    <a routerLink="/" class="sidenav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Ir al inicio</span>
+    </a>
+  </div>
+</aside>
