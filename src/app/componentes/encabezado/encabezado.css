@@ -229,3 +229,68 @@
     display: none;
   }
 }
+
+.logout-dialog {
+  width: min(100% - 32px, 380px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.logout-dialog-body {
+  padding: 22px 24px;
+}
+
+.logout-dialog-body h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.logout-dialog-body p {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.logout-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel,
+.btn-confirm {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+}
+
+.btn-cancel:hover {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.btn-confirm {
+  border: 0;
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  background: #b91c1c;
+}

@@ -47,6 +47,8 @@ export class Tienda {
   readonly error = signal('');
 
   readonly items = signal<ItemCarrito[]>(leerCarrito());   // ANTES: ([])
+  readonly notificacion = signal('');
+  private timerNotificacion: ReturnType<typeof setTimeout> | null = null;
 
 
   // computed: se recalcula solo cuando cambia items()
@@ -79,12 +81,37 @@ export class Tienda {
   }
 
   agregar(p: Producto) {
+    let agregado = false;
     this.items.update(lista => {
       const item = lista.find(i => i.producto.id === p.id);
-      if (!item) return [...lista, { producto: p, cantidad: 1 }];
+      if (!item) {
+        agregado = true;
+        return [...lista, { producto: p, cantidad: 1 }];
+      }
       if (item.cantidad >= p.stock) return lista;          // no más que el stock
+      agregado = true;
       return lista.map(i => (i === item ? { ...i, cantidad: i.cantidad + 1 } : i));
     });
+    if (agregado) {
+      this.mostrarNotificacion('Producto Agregado Correctamente');
+    }
+  }
+
+  mostrarNotificacion(mensaje: string) {
+    this.notificacion.set(mensaje);
+    if (this.timerNotificacion) clearTimeout(this.timerNotificacion);
+    this.timerNotificacion = setTimeout(() => {
+      this.notificacion.set('');
+      this.timerNotificacion = null;
+    }, 3000);
+  }
+
+  cerrarNotificacion() {
+    if (this.timerNotificacion) {
+      clearTimeout(this.timerNotificacion);
+      this.timerNotificacion = null;
+    }
+    this.notificacion.set('');
   }
 
   quitar(id: number) {

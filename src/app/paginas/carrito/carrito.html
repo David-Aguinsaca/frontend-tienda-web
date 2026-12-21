@@ -78,9 +78,9 @@
           <button type="button" class="btn" (click)="confirmar()" [disabled]="enviando()">
             {{ enviando() ? 'Enviando…' : 'Confirmar pedido' }}
           </button>
-          @if (!enviando()) {
+          <!-- @if (!enviando()) {
             <a routerLink="/pagos" class="simular-pago">Probar pago simulado</a>
-          }
+          } -->
         } @else {
           <a routerLink="/login" class="btn">Ingresa para confirmar tu pedido</a>
         }

@@ -28,4 +28,11 @@ export class Pedidos {
     return this.http.get<PedidoApi[]>(`${APP_URL}/pedidos`);
   }
 
+  // GET /pedidos?cliente_id=<id> -> pedidos filtrados por cliente_id
+  porCliente(clienteId: number) {
+    return this.http.get<PedidoApi[]>(`${APP_URL}/pedidos`, {
+      params: { cliente_id: clienteId },
+    });
+  }
+
 }

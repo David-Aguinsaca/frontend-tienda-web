@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { Encabezado  } from './componentes/encabezado/encabezado';
+import { Encabezado } from './componentes/encabezado/encabezado';
+import { Tienda } from './servicios/tienda';
 @Component({
   imports: [RouterOutlet, Encabezado ],
   selector: 'app-root',
@@ -10,6 +11,7 @@ import { Encabezado  } from './componentes/encabezado/encabezado';
 })
 export class App {
   protected readonly title = signal('tienda-web');
+  protected readonly tienda = inject(Tienda);
 
   protected readonly mostrarEncabezado = signal(true);
 

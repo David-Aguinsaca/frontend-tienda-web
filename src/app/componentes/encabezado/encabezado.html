@@ -19,6 +19,11 @@
           Panel de control
         </a>
       }
+      @if (auth.esCliente()) {
+        <a routerLink="/mis-pedidos" routerLinkActive="active" class="nav-link">
+          Mis pedidos
+        </a>
+      }
     </nav>
 
     <div class="navbar-actions">
@@ -55,3 +60,14 @@
     </div>
   </div>
 </header>
+
+<dialog #logoutDialog class="logout-dialog" aria-labelledby="logout-title">
+  <div class="logout-dialog-body">
+    <h2 id="logout-title">Cerrar sesión</h2>
+    <p>¿Estás seguro de que deseas salir de tu cuenta?</p>
+    <div class="logout-dialog-actions">
+      <button type="button" class="btn-cancel" (click)="cancelarSalida()">Cancelar</button>
+      <button type="button" class="btn-confirm" (click)="confirmarSalida()">Sí, cerrar sesión</button>
+    </div>
+  </div>
+</dialog>

@@ -15,6 +15,9 @@ export class Auth {
   readonly esAdmin = computed(() =>
   this.token() !== null && this.rol() === 'admin');
 
+  readonly esCliente = computed(() =>
+  this.token() !== null && this.rol() === 'cliente');
+
   login(email: string, password: string) {
     return this.http.post<RespuestaLogin>(`${APP_URL}/auth/login`, { email, password });
   }

@@ -1,7 +1,22 @@
 @if (mostrarEncabezado()) {
   <app-encabezado />
 }
-<main>
-<router-outlet />
-</main>
 
+@if (tienda.notificacion(); as mensaje) {
+  <div class="toast-alerta" role="status" aria-live="polite">
+    <span class="toast-icono" aria-hidden="true">✓</span>
+    <span class="toast-texto">{{ mensaje }}</span>
+    <button
+      type="button"
+      class="toast-cerrar"
+      aria-label="Cerrar notificación"
+      (click)="tienda.cerrarNotificacion()"
+    >
+      ✕
+    </button>
+  </div>
+}
+
+<main>
+  <router-outlet />
+</main>

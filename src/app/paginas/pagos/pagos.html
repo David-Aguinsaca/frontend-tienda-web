@@ -1,10 +1,25 @@
-<main class="pagina">
-  <a routerLink="/carrito" class="volver">← Volver al carrito</a>
+<div class="pagina">
+  <div class="topbar">
+    <a routerLink="/carrito" class="volver">← Volver al carrito</a>
+    <span class="badge-seguro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      Conexión cifrada · Simulación
+    </span>
+  </div>
 
   <header class="encabezado">
-    <span class="etiqueta">PAGO SIMULADO</span>
-    <h1>Prueba el proceso de pago</h1>
-    <p>Esta es una demostración: no se realizan cobros ni se confirma ningún pedido.</p>
+    <span class="etiqueta">PASARELA DE PAGOS · MODO DEMOSTRACIÓN</span>
+    <h1>Finalizar compra</h1>
+    <p>Maquetación visual de pasarela de pagos. No se procesan cobros reales.</p>
+
+    <ol class="stepper" aria-label="Progreso de compra">
+      <li class="done"><span>1</span> Carrito</li>
+      <li class="active"><span>2</span> Pasarela de pago</li>
+      <li><span>3</span> Comprobante</li>
+    </ol>
   </header>
 
   @if (tienda.items().length === 0) {
@@ -20,49 +35,162 @@
           <div class="resultado" role="status">
             <span class="resultado-icono" aria-hidden="true">✓</span>
             <h2 id="pago-titulo">Simulación completada</h2>
-            <p>Simulaste un pago de <strong>{{ pago.total | currency: 'USD' }}</strong> con {{ pago.metodo.toLowerCase() }}.</p>
-            <p><strong>No se realizó ningún cobro ni se creó o pagó un pedido.</strong> Tu carrito sigue intacto.</p>
+            <p>
+              Simulaste un pago de <strong>{{ pago.total | currency: 'USD' }}</strong> con
+              {{ pago.metodo.toLowerCase() }}.
+            </p>
+            <p>
+              <strong>No se realizó ningún cobro ni se creó o pagó un pedido.</strong> Tu carrito sigue
+              intacto.
+            </p>
           </div>
           <a routerLink="/carrito" class="boton">Volver al carrito para confirmar el pedido</a>
         } @else {
-          <h2 id="pago-titulo">Elige un método de pago</h2>
-          <p>Selecciona una opción para ver cómo sería el proceso. No ingreses información bancaria real.</p>
+          <div class="pago-header">
+            <div>
+              <h2 id="pago-titulo">Datos de pago</h2>
+              <p>Selecciona un método y revisa los campos de demostración.</p>
+            </div>
+            <div class="marcas" aria-hidden="true">
+              <span>VISA</span>
+              <span>MC</span>
+              <span>AMEX</span>
+            </div>
+          </div>
 
           <fieldset class="metodos">
             <legend>Método de pago simulado</legend>
             <label class="metodo">
-              <input type="radio" name="metodo" [checked]="metodo() === 'Tarjeta'" (change)="seleccionarMetodo('Tarjeta')" />
-              <span><strong>Tarjeta</strong><small>Simular un pago con tarjeta</small></span>
+              <input
+                type="radio"
+                name="metodo"
+                [checked]="metodo() === 'Tarjeta'"
+                (change)="seleccionarMetodo('Tarjeta')"
+              />
+              <span>
+                <strong>Tarjeta de crédito / débito</strong>
+                <small>Visa, Mastercard o American Express</small>
+              </span>
             </label>
             <label class="metodo">
-              <input type="radio" name="metodo" [checked]="metodo() === 'Transferencia'" (change)="seleccionarMetodo('Transferencia')" />
-              <span><strong>Transferencia</strong><small>Simular una transferencia bancaria</small></span>
+              <input
+                type="radio"
+                name="metodo"
+                [checked]="metodo() === 'Transferencia'"
+                (change)="seleccionarMetodo('Transferencia')"
+              />
+              <span>
+                <strong>Transferencia bancaria</strong>
+                <small>Depósito o transferencia directa</small>
+              </span>
             </label>
           </fieldset>
+
+          @if (metodo() === 'Tarjeta') {
+            <div class="tarjeta-preview" aria-hidden="true">
+              <div class="preview-top">
+                <span class="chip"></span>
+                <span class="brand-pill">MOTO PAY</span>
+              </div>
+              <div class="preview-number tabular-nums">4532 •••• •••• 8910</div>
+              <div class="preview-bottom">
+                <div>
+                  <small>TITULAR</small>
+                  <span>CLIENTE DEMO</span>
+                </div>
+                <div>
+                  <small>VENCE</small>
+                  <span class="tabular-nums">12/28</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="campos-grid" aria-label="Campos simulados de tarjeta">
+              <label class="campo span-2">
+                <span>Número de tarjeta</span>
+                <input type="text" value="4532 8910 3321 8910" placeholder="0000 0000 0000 0000" readonly />
+              </label>
+              <label class="campo span-2">
+                <span>Nombre del titular</span>
+                <input type="text" value="Cliente Demo" placeholder="Como aparece en la tarjeta" readonly />
+              </label>
+              <label class="campo">
+                <span>Expiración</span>
+                <input type="text" value="12/28" placeholder="MM/AA" readonly />
+              </label>
+              <label class="campo">
+                <span>Código CVV</span>
+                <input type="password" value="123" placeholder="•••" readonly />
+              </label>
+              <label class="campo span-2">
+                <span>Correo para comprobante</span>
+                <input type="email" value="cliente@tienda.local" placeholder="correo@ejemplo.com" readonly />
+              </label>
+            </div>
+          } @else {
+            <div class="transfer-box">
+              <h3>Datos bancarios de demostración</h3>
+              <dl>
+                <div>
+                  <dt>Banco</dt>
+                  <dd>Banco Nacional Demo</dd>
+                </div>
+                <div>
+                  <dt>Cuenta corriente</dt>
+                  <dd class="tabular-nums">2200-4819-0032</dd>
+                </div>
+                <div>
+                  <dt>Titular</dt>
+                  <dd>Moto Essentials S.A.</dd>
+                </div>
+                <div>
+                  <dt>Referencia</dt>
+                  <dd class="tabular-nums">MOTO-2026-DEMO</dd>
+                </div>
+              </dl>
+            </div>
+          }
 
           @if (error()) {
             <p class="error" role="alert">{{ error() }}</p>
           }
-          <button type="button" class="boton" (click)="simularPago()">Simular pago</button>
-          <p class="nota">Solo es una prueba. Para crear tu pedido, vuelve al carrito y selecciona «Confirmar pedido».</p>
+
+          <button type="button" class="boton" (click)="simularPago()">
+            Pagar {{ tienda.total() | currency: 'USD' }} (Simulado)
+          </button>
+          <p class="nota">
+            Solo es una maquetación visual. Para crear tu pedido real, vuelve al carrito y selecciona
+            «Confirmar pedido».
+          </p>
         }
       </section>
 
       <aside class="tarjeta resumen" aria-labelledby="resumen-titulo">
-        <h2 id="resumen-titulo">Resumen del carrito</h2>
+        <h2 id="resumen-titulo">Resumen del pedido</h2>
         <ul>
           @for (i of tienda.items(); track i.producto.id) {
             <li>
               <span>{{ i.producto.nombre }} <small>× {{ i.cantidad }}</small></span>
-              <strong>{{ i.cantidad * i.producto.precio | currency: 'USD' }}</strong>
+              <strong class="tabular-nums">{{ i.cantidad * i.producto.precio | currency: 'USD' }}</strong>
             </li>
           }
         </ul>
-        <div class="total">
-          <span>Total simulado</span>
-          <strong>{{ tienda.total() | currency: 'USD' }}</strong>
+        <div class="desglose">
+          <div>
+            <span>Subtotal</span>
+            <span class="tabular-nums">{{ tienda.total() | currency: 'USD' }}</span>
+          </div>
+          <div>
+            <span>Envío estándar</span>
+            <span class="gratis">Gratis</span>
+          </div>
         </div>
+        <div class="total">
+          <span>Total a pagar</span>
+          <strong class="tabular-nums">{{ tienda.total() | currency: 'USD' }}</strong>
+        </div>
+        <p class="resumen-sello">Protección al comprador · Entorno de pruebas</p>
       </aside>
     </div>
   }
-</main>
+</div>

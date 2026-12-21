@@ -44,6 +44,7 @@ describe('Tienda', () => {
 
     service.agregar(productoDemo);
     TestBed.tick();
+    expect(service.notificacion()).toBe('Producto Agregado Correctamente');
     expect(JSON.parse(localStorage.getItem('carrito') ?? '[]')).toHaveLength(1);
 
     // +1 hasta el stock (2) y no pasa del stock

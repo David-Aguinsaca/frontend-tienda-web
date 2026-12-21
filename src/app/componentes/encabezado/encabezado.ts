@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Tienda } from '../../servicios/tienda';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../servicios/auth';
 
 @Component({
@@ -13,8 +13,20 @@ import { Auth } from '../../servicios/auth';
 export class Encabezado {
   protected tienda = inject(Tienda);
   protected auth = inject(Auth);
+  private router = inject(Router);
+  private logoutDialog = viewChild<ElementRef<HTMLDialogElement>>('logoutDialog');
 
   salir() {
+    this.logoutDialog()?.nativeElement.showModal();
+  }
+
+  cancelarSalida() {
+    this.logoutDialog()?.nativeElement.close();
+  }
+
+  confirmarSalida() {
+    this.logoutDialog()?.nativeElement.close();
     this.auth.salir();
+    this.router.navigate(['/']);
   }
 }

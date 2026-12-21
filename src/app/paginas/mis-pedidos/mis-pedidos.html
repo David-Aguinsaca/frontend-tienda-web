@@ -1,0 +1,101 @@
+<div class="erp-shell">
+  <app-erp-sidenav />
+
+  <div class="erp-main">
+    <header class="erp-header">
+      <div>
+        <span class="erp-eyebrow">MI CUENTA · HISTORIAL DE COMPRAS</span>
+        <h1>Mis Pedidos</h1>
+      </div>
+
+      <button type="button" class="btn-secondary" (click)="cargar()" [disabled]="cargando()">
+        Actualizar
+      </button>
+    </header>
+
+    <section class="kpi-grid" aria-label="Resumen de pedidos">
+      <article class="kpi-card">
+        <span class="kpi-label">Total de pedidos</span>
+        <strong class="kpi-value tabular-nums">{{ pedidos().length }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total invertido</span>
+        <strong class="kpi-value tabular-nums">{{ totalGastado() | currency: 'USD' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Pendientes</span>
+        <strong class="kpi-value tabular-nums">{{ conteo()['pendiente'] || 0 }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Entregados</span>
+        <strong class="kpi-value tabular-nums">{{ conteo()['entregado'] || 0 }}</strong>
+      </article>
+    </section>
+
+    @if (error()) {
+      <p class="notice failure" role="alert">{{ error() }}</p>
+    }
+
+    <section class="erp-panel" aria-labelledby="mis-pedidos-title">
+      <div class="erp-toolbar">
+        <h2 id="mis-pedidos-title" class="sr-only">Listado de mis pedidos</h2>
+        <nav class="filtros" aria-label="Filtrar pedidos por estado">
+          <button type="button" [class.activo]="filtro() === 'todos'" (click)="filtro.set('todos')">
+            Todos <span class="tabular-nums">{{ pedidos().length }}</span>
+          </button>
+          @for (e of estados; track e) {
+            <button type="button" [class.activo]="filtro() === e" (click)="filtro.set(e)">
+              {{ e }} <span class="tabular-nums">{{ conteo()[e] }}</span>
+            </button>
+          }
+        </nav>
+
+        <a routerLink="/catalogo" class="btn-primary-link">Ir al catálogo</a>
+      </div>
+
+      @if (cargando()) {
+        <div class="empty-state" role="status">Cargando tus pedidos…</div>
+      } @else if (visibles().length === 0) {
+        <div class="empty-state">
+          <strong>Sin pedidos para mostrar</strong>
+          <span>
+            @if (pedidos().length === 0) {
+              Aún no has realizado compras.
+            } @else {
+              No tienes pedidos en estado “{{ filtro() }}”.
+            }
+          </span>
+        </div>
+      } @else {
+        <div class="table-scroll">
+          <table class="erp-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th class="num-col">Total</th>
+                <th class="actions-col">Comprobante</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of visibles(); track p.id) {
+                <tr>
+                  <td class="id-col tabular-nums">#{{ p.id }}</td>
+                  <td class="tabular-nums">{{ p.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+                  <td><span class="estado {{ p.estado }}">{{ p.estado }}</span></td>
+                  <td class="num-col total-cell tabular-nums">{{ p.total | currency: 'USD' }}</td>
+                  <td class="actions-col">
+                    <a [routerLink]="['/pedido', p.id]" class="btn-table">
+                      Ver detalle / QR →
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+</div>
